@@ -1,59 +1,52 @@
-# Rtc
+## Testing Setup
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.0.
-
-## Development server
-
-To start a local development server, run:
+Run the Angular dev server with SSL enabled and accessible over the LAN:
 
 ```bash
-ng serve
+ng serve --host 0.0.0.0 --ssl true
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+You will see output similar to:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+➜  Local:   https://localhost:4200/
+➜  Network: https://10.32.194.225:4200/
+➜  Network: https://172.19.32.1:4200/
+➜  press h + enter to show help
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Use the **Network URL** to access the application from other devices on the same LAN.
 
-```bash
-ng generate --help
-```
+---
 
-## Building
+## Signaling Method (Temporary)
 
-To build the project run:
+Since a signaling server is not yet implemented, SDP exchange is performed manually using textboxes.
 
-```bash
-ng build
-```
+### Steps
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+1. **Generate Offer (User 1)**
+   - Copy the **Offer Object** printed in the terminal.
 
-## Running unit tests
+2. **Handle Offer (User 2)**
+   - Paste the offer into the textbox.
+   - Click **Handle Offer**.
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+3. **Generate Answer (User 2)**
+   - Copy the **Answer SDP** from the terminal.
 
-```bash
-ng test
-```
+4. **Handle Answer (User 1)**
+   - Paste the answer into the textbox.
 
-## Running end-to-end tests
+5. **ICE Candidate Exchange**
+   - Copy ICE candidates from one user’s terminal.
+   - Paste into the other user’s textbox.
 
-For end-to-end (e2e) testing, run:
+---
 
-```bash
-ng e2e
-```
+## Result
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Once Offer, Answer, and ICE candidates are exchanged:
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Boom — connection established.**
