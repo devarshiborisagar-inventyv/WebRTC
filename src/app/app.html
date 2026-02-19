@@ -1,4 +1,4 @@
-<h1>
+<!-- <h1>
   Heyy Do Video Call....
 </h1>
 <textarea [(ngModel)]="offer" placeholder="Paste your Offer here"></textarea>
@@ -24,4 +24,23 @@
       muted
       width="250"
       [srcObject]="rtcservice.remoteStream()">
-    </video>
+    </video> -->
+
+<div>
+      <p>Status: <strong>{{ svc.status() }}</strong></p>
+      <p>My ID:  <strong>{{ svc.id() }}</strong></p>
+
+      <input [(ngModel)]="id" placeholder="enterid"/>
+
+      <ng-container *ngIf="!svc.connected()">
+        <button (click)="startCall()">📞 Start Call (Caller)</button>
+        <button (click)="startCall()"> 📲 Join Call  (Callee)</button>
+      </ng-container>
+
+      <button *ngIf="svc.connected()" (click)="hangUp()">🔴 Hang Up</button>
+
+      <div>
+        <video #localVideo  autoplay muted playsinline></video>
+        <video #remoteVideo autoplay       playsinline></video>
+      </div>
+    </div>

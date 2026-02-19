@@ -1,31 +1,35 @@
-import { Component, inject, signal, WritableSignal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, OnDestroy, ViewChild, ElementRef, effect } from '@angular/core';
+import { CommonModule, NgIf } from '@angular/common';
 import { RtcService } from './rtc-service';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet,FormsModule],
-  
+  standalone: true,
+  imports: [CommonModule,FormsModule],
   templateUrl: './app.html',
-  styleUrl: './app.css'
 })
-export class App {
-  protected readonly title = signal('rtc');
-
-  offer: string = '';
-  answer: string = '';
-  ice: string = '';
-
-
-  rtcservice=inject(RtcService);
-  localStream: WritableSignal<MediaStream | null> = signal(null);
-
-  async ngOnInit(){
-    this.localStream.set(await this.rtcservice.initStream());
-    await this.rtcservice.initConnection();
+export class App implements OnDestroy {
+  @ViewChild('localVideo')  localVideoRef!: ElementRef<HTMLVideoElement>;
+  @ViewChild('remoteVideo') remoteVideoRef!: ElementRef<HTMLVideoElement>;
+  id="";
+  constructor(readonly svc: RtcService) {
+    // Reactively attach remote stream to video element whenever signal changes
+    effect(() => {
+      const stream = this.svc.remoteStream();
+      if (stream && this.remoteVideoRef) {
+        this.remoteVideoRef.nativeElement.srcObject = stream;
+      }
+    });
   }
 
+  async startCall() {
+    const local = await this.svc.initStream();
+    this.localVideoRef.nativeElement.srcObject = local;
+    await this.svc.initConnection(this.id,'ws://localhost:9001', local, true);
+  }
 
+  hangUp() { this.svc.disconnect(); }
 
+  ngOnDestroy() { this.svc.disconnect(); }
 }

@@ -1,0 +1,17 @@
+{
+  "name": "wasm-signaling-client",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "wasm_signaling_client_bg.wasm",
+    "wasm_signaling_client.js",
+    "wasm_signaling_client_bg.js",
+    "wasm_signaling_client.d.ts"
+  ],
+  "main": "wasm_signaling_client.js",
+  "types": "wasm_signaling_client.d.ts",
+  "sideEffects": [
+    "./wasm_signaling_client.js",
+    "./snippets/*"
+  ]
+}
